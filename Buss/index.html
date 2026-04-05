@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TSRTC Bus Pass</title>
+
+<style>
+
+body {font-family: Arial; background:#eee;}
+.header {
+    background:#cfd6e6; padding:20px; border-radius:20px; text-align:center;
+}
+.header h2 {color:blue;}
+
+.box {
+    background:#f5f5f5; padding:15px; margin:15px;
+    border-radius:5px; border:1px solid #ccc;
+}
+.title {
+    background:#4a86a8; color:white;
+    padding:5px 10px; border-radius:5px;
+}
+.row {margin:10px 0;}
+label {display:inline-block; width:180px;}
+input, select, textarea {padding:5px;}
+
+.submit-btn {
+    background:pink; padding:10px 20px;
+    border:none; font-weight:bold;
+}
+.center {text-align:center;}
+
+.captcha-box {
+    background:#a00; color:white;
+    font-weight:bold; padding:8px 15px;
+    display:inline-block; letter-spacing:3px;
+}
+.refresh {cursor:pointer; font-size:20px; margin-left:10px;}
+</style>
+
+<script>
+let captchaText = "";
+
+function generateCaptcha() {
+    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    captchaText = "";
+    for (let i = 0; i < 6; i++) {
+        captchaText += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    document.getElementById("captcha").innerHTML = captchaText;
+}
+
+function validateForm(event) {
+    event.preventDefault();
+
+    let userCaptcha = document.getElementById("userCaptcha").value;
+
+    if (userCaptcha !== captchaText) {
+        alert("Invalid Captcha ❌");
+        return false;
+    }
+
+    // Hide form
+    document.getElementById("formSection").style.display = "none";
+
+    // Show success message
+    document.getElementById("successMsg").style.display = "block";
+
+    return false;
+}
+
+window.onload = generateCaptcha;
+</script>
+
+</head>
+<body>
+
+<div class="header">
+    <center><img src="./Telangana_State_Road_Transport_Corporation_logo.png" alt="" width="80px"></center>
+    <h2>TELANGANA STATE ROAD TRANSPORT CORPORATION</h2>
+    <h3>GENERAL BUS PASS APPLICATION</h3>
+</div>
+
+<!-- SUCCESS MESSAGE -->
+<div id="successMsg" class="center" style="display:none; margin-top:50px;">
+    <h1 style="color:green;">WELCOME</h1>
+    <h2>BUS PASS APPLICATION SUBMITTED SUCCESSFULLY</h2>
+</div>
+
+<!-- FORM -->
+<div id="formSection">
+<form onsubmit="validateForm(event)">
+
+<!-- Applicant -->
+<div class="box">
+<div class="title">Applicant Details</div>
+
+<div class="row">
+<label>Name</label><input type="text" required></div>
+<div class="row">
+<label>Father Name</label><input type="text" required>
+</div>
+
+<div class="row">
+<label>DOB</label><input type="date" required>
+<label align="right">Gender</label>
+<input type="radio" name="g" required>Female
+<input type="radio" name="g">Male
+</div>
+
+<div class="row">
+<label>WhatsApp</label><input type="text" required></div>
+<div class="row">
+<label>Aadhaar</label><input type="text">
+</div>
+
+<div class="row">
+<label>Email</label><input type="email" required></div>
+<div class="row">
+<label>Photo</label><input type="file" required>
+</div>
+</div>
+
+<!-- Address -->
+<div class="box">
+<div class="title">Residential Address Details</div>
+
+<div class="row">
+<label>Address</label>
+<textarea required></textarea>
+
+<label align="right">District</label>
+<select required>
+<option>HYDERABAD</option>
+<option>RANGAREDDY</option>
+</select>
+</div>
+
+<div class="row">
+<label>Mandal</label>
+<select required>
+<option>HYDERABAD</option>
+<option>KUKATPALLY</option>
+</select>
+
+<label align="right">Village</label>
+<select required>
+<option>HYDERABAD</option>
+<option>KPHB</option>
+</select>
+</div>
+
+<div class="row">
+<label>Pincode</label>
+<input type="text" required>
+</div>
+</div>
+
+<!-- Pass -->
+<div class="box">
+<div class="title">Pass Type Details</div>
+
+<div class="row">
+<label>City</label>
+<select required>
+<option>Hyderabad</option>
+</select>
+</div>
+
+<div class="row">
+<label>Pass Type</label>
+<select required>
+<option value="">Select</option>
+<option>Student Pass</option>
+<option>Monthly Pass</option>
+<option>General Pass</option>
+</select>
+</div>
+</div>
+
+<!-- Payment -->
+<div class="box">
+<div class="title">Mode of Payment & Pass Collection</div>
+
+<div class="row">
+<label>Payment Mode</label>
+<select required>
+<option value="">Select</option>
+<option>Online</option>
+<option>Cash</option>
+</select>
+</div>
+
+<div class="row">
+<label>Delivery Mode</label>
+<select required>
+<option value="">Select</option>
+<option>Home Delivery</option>
+<option>Pickup Center</option>
+</select>
+</div>
+
+<div class="row">
+<label>Center</label>
+<select required>
+<option value="">Select</option>
+<option>KPHB</option>
+<option>Ameerpet</option>
+</select>
+</div>
+</div>
+
+<!-- CAPTCHA -->
+<div class="center">
+<div class="captcha-box" id="captcha"></div>
+<span class="refresh" onclick="generateCaptcha()">🔄</span>
+
+<br><br>
+
+<input type="text" id="userCaptcha" placeholder="Enter Captcha" required>
+</div>
+
+<br>
+
+<div class="center">
+<button class="submit-btn">Submit</button>
+</div>
+
+</form>
+</div>
+
+</body>
+</html>
